@@ -1,0 +1,42 @@
+generator client {
+  provider   = "prisma-client-js"
+  output     = "../node_modules/.prisma/client"
+  engineType = "client"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+model Expense {
+  id           Int          @id @default(autoincrement())
+  date         DateTime
+  payee        String
+  amount       Int
+  description  String?
+  status       String       @default("PENDING") // PENDING, IN_PROGRESS, APPROVED, REJECTED
+  createdAt    DateTime     @default(now())
+  updatedAt    DateTime     @updatedAt
+  attachments  Attachment[]
+  approvals    Approval[]
+}
+
+model Approval {
+  id        Int       @id @default(autoincrement())
+  role      String    // "상무", "전무", "사장"
+  step      Int       // 1, 2, 3 (결재 순서)
+  status    String    @default("PENDING") // PENDING, APPROVED, REJECTED
+  comment   String?
+  actedAt   DateTime?
+  expenseId Int
+  expense   Expense   @relation(fields: [expenseId], references: [id], onDelete: Cascade)
+}
+
+model Attachment {
+  id        Int     @id @default(autoincrement())
+  url       String
+  name      String?
+  type      String?
+  expenseId Int
+  expense   Expense @relation(fields: [expenseId], references: [id], onDelete: Cascade)
+}
