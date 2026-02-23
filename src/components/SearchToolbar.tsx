@@ -32,7 +32,8 @@ export default function SearchToolbar() {
                 <input
                     type="text"
                     placeholder="거래처, 적요 검색..."
-                    className="premium-input w-full pl-10 h-11"
+                    className="premium-input w-full h-11"
+                    style={{ paddingLeft: '2.5rem' }}
                     value={term}
                     onChange={(e) => handleSearch(e.target.value)}
                 />

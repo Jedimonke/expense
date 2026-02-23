@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import KDLogo from "@/components/KDLogo";
 import Link from "next/link";
 import { LayoutDashboard, FilePlus } from "lucide-react";
@@ -29,12 +30,7 @@ export default function RootLayout({
             boxShadow: '0 1px 3px rgba(0,0,0,0.04)',
           }}>
             <div className="w-full max-w-[1600px] mx-auto px-8 h-[4.5rem] flex items-center justify-between">
-              <Link href="/" style={{
-                display: 'flex',
-                alignItems: 'center',
-                gap: '1rem',
-                textDecoration: 'none',
-              }}>
+              <Link href="/" className="kd-logo-link">
                 <KDLogo size={48} />
                 <div style={{ display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
                   <span style={{
